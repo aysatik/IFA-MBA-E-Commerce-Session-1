@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>IFA MBA — E-commerce (Session 1)</title>
+  <style>
+    /* =========================
+       IFA MBA — Session 1 (v3)
+       Aesthetic: editorial / archival / terminal cues
+       ========================= */
+    :root{
+      --bg: #f4f2ee;
+      --fg: #0c0c0d;
+      --muted: rgba(12,12,13,.62);
+      --hair: rgba(12,12,13,.20);
+      --panelBg: rgba(244,242,238,.92);
+      --accent: #1548ff;
+      --accent2: #0b0b0d;
+      --warn: #ff3b30;
+
+      --fontBody: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --fontHead: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --base: 16px;
+      --lh: 1.55;
+      --maxw: 1080px;
+      --sectionPad: 28px;
+      --gridGap: 18px;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0,0,0,.06);
+
+      --ruleW: 1px;
+      --ruleDash: 0;
+      --ruleOpacity: .26;
+
+      --tocScale: 1;
+      --h1: 40px;
+      --h2: 18px;
+      --h3: 15px;
+
+      --density: 1;
+      --present: 0;
+
+      /* “pixel-ish” vibe without external fonts */
+      --px: 0px; /* 0..2 */
+      --pxGlow: 0px; /* 0..2 */
+    }
+
+    /* Dark theme */
+    [data-theme="dark"]{
+      --bg: #0b0b0d;
+      --fg: #f3f3f5;
+      --muted: rgba(243,243,245,.62);
+      --hair: rgba(243,243,245,.18);
+      --panelBg: rgba(11,11,13,.90);
+      --accent: #7aa2ff;
+      --accent2: #f3f3f5;
+      --shadow: 0 18px 40px rgba(0,0,0,.30);
+    }
+
+    /* Blue “device” theme */
+    [data-theme="blue"]{
+      --bg: #0a1a56;
+      --fg: #eaf0ff;
+      --muted: rgba(234,240,255,.64);
+      --hair: rgba(234,240,255,.20);
+      --panelBg: rgba(10,26,86,.88);
+      --accent: #93b6ff;
+      --accent2: #eaf0ff;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--fontBody);
+      font-size: var(--base);
+      line-height: var(--lh);
+      letter-spacing: .01em;
+      text-rendering: geometricPrecision;
+    }
+    /* subtle grain */
+    body:before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.07;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(0,0,0,.18), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(0,0,0,.15), transparent 40%),
+        radial-gradient(circle at 30% 80%, rgba(0,0,0,.12), transparent 38%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.06), rgba(0,0,0,.06) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode:multiply;
+      filter: contrast(110%);
+    }
+    [data-theme="dark"] body:before,
+    [data-theme="blue"] body:before{
+      mix-blend-mode: screen;
+      opacity:.06;
+    }
+
+    a{ color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(21,72,255,.35); }
+    a:hover{ border-bottom-color: var(--accent); }
+
+    .wrap{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: 0;
+      min-height: 100vh;
+    }
+
+    main{
+      padding: 34px 26px 60px;
+      border-right: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+    }
+    [data-theme="dark"] main,
+    [data-theme="blue"] main{
+      border-right: var(--ruleW) solid rgba(255,255,255,var(--ruleOpacity));
+    }
+
+    .container{
+      margin: 0 auto;
+      max-width: var(--maxw);
+    }
+
+    /* Top header */
+    .mast{
+      display:grid;
+      grid-template-columns: 1fr 260px;
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 26px;
+      margin-bottom: 22px;
+      border-bottom: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      position: relative;
+    }
+    [data-theme="dark"] .mast,
+    [data-theme="blue"] .mast{
+      border-bottom: var(--ruleW) solid rgba(255,255,255,var(--ruleOpacity));
+    }
+
+    .stamp{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+    .dot{
+      width:10px; height:10px;
+      border: var(--ruleW) solid rgba(0,0,0,.55);
+      background: transparent;
+      box-shadow: 0 0 0 2px rgba(0,0,0,.02);
+    }
+    [data-theme="dark"] .dot,
+    [data-theme="blue"] .dot{
+      border-color: rgba(255,255,255,.60);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.02);
+    }
+
+    h1{
+      font-family: var(--fontHead);
+      font-size: calc(var(--h1) * (1 + (var(--present) * .08)));
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 10px 0 12px;
+      text-shadow:
+        calc(var(--px) * 1px) 0 0 rgba(255,255,255,.0),
+        0 0 calc(var(--pxGlow) * 6px) rgba(21,72,255,.20);
+    }
+    .lead{
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 0 10px;
+    }
+    .meta{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    .chip{
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.22);
+    }
+    [data-theme="dark"] .chip,
+    [data-theme="blue"] .chip{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+
+    .toc{
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      border-radius: var(--radius);
+      padding: 14px 14px 12px;
+      background: rgba(255,255,255,.22);
+      box-shadow: var(--shadow);
+      transform: scale(var(--tocScale));
+      transform-origin: right bottom;
+    }
+    [data-theme="dark"] .toc,
+    [data-theme="blue"] .toc{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+    .toc h2{
+      font-size: 12px;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+    }
+    .toc a{
+      display:block;
+      border-bottom: none;
+      padding: 6px 8px;
+      border-radius: 10px;
+      color: var(--fg);
+      font-size: 13px;
+    }
+    .toc a:hover{
+      background: rgba(21,72,255,.12);
+    }
+    .toc .num{
+      display:inline-block;
+      width: 22px;
+      color: var(--muted);
+    }
+
+    /* Section blocks */
+    section{
+      padding: calc(var(--sectionPad) * var(--density)) 0;
+      border-top: var(--ruleW) dashed rgba(0,0,0,var(--ruleOpacity));
+    }
+    [data-theme="dark"] section,
+    [data-theme="blue"] section{
+      border-top: var(--ruleW) dashed rgba(255,255,255,var(--ruleOpacity));
+    }
+    section:first-of-type{ border-top: none; }
+
+    .kicker{
+      display:flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kicker .n{
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      padding: 6px 10px;
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+    }
+    [data-theme="dark"] .kicker .n,
+    [data-theme="blue"] .kicker .n{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+    .kicker h2{
+      font-size: var(--h2);
+      margin: 0;
+      letter-spacing: -0.01em;
+      font-family: var(--fontHead);
+    }
+    .sub{
+      color: var(--muted);
+      margin: 6px 0 0;
+      max-width: 78ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gridGap);
+      margin-top: 16px;
+    }
+    .card{
+      grid-column: span 6;
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.18);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .card,
+    [data-theme="blue"] .card{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+    .card:after{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(90deg, rgba(21,72,255,.08), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.00), rgba(0,0,0,.00) 11px, rgba(0,0,0,.08) 12px);
+      opacity: .35;
+      mix-blend-mode: multiply;
+    }
+    [data-theme="dark"] .card:after,
+    [data-theme="blue"] .card:after{
+      mix-blend-mode: screen;
+      opacity:.22;
+      background:
+        linear-gradient(90deg, rgba(122,162,255,.12), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.00), rgba(255,255,255,.00) 11px, rgba(255,255,255,.10) 12px);
+    }
+    .card > *{ position: relative; z-index: 1; }
+    .card h3{
+      font-size: var(--h3);
+      margin: 0 0 8px;
+      font-family: var(--fontHead);
+      letter-spacing: -0.01em;
+    }
+    .card p{ margin: 8px 0; color: var(--fg); }
+    .card .hint{ color: var(--muted); font-size: 13px; }
+    .label{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      margin-bottom: 8px;
+    }
+    .label b{
+      color: var(--fg);
+      font-weight: 600;
+      letter-spacing: .10em;
+    }
+    ul{ margin: 10px 0 0 18px; }
+    li{ margin: 7px 0; }
+    .mono{
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      text-shadow:
+        calc(var(--px) * 1px) 0 0 rgba(0,0,0,.15);
+    }
+
+    /* Two-column editorial list */
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gridGap);
+      margin-top: 16px;
+    }
+    .row{
+      border-top: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    [data-theme="dark"] .row,
+    [data-theme="blue"] .row{
+      border-top-color: rgba(255,255,255,var(--ruleOpacity));
+    }
+
+    .callout{
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      margin: 14px 0;
+      background: rgba(21,72,255,.08);
+      border-radius: 10px;
+      color: var(--fg);
+    }
+    [data-theme="dark"] .callout,
+    [data-theme="blue"] .callout{
+      background: rgba(122,162,255,.10);
+    }
+
+    /* Sidebar panel */
+    aside{
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 16px 16px;
+      background: var(--panelBg);
+      overflow:auto;
+    }
+    .panelTop{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .panelTitle{
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .btn{
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      background: rgba(255,255,255,.20);
+      color: var(--fg);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+    [data-theme="dark"] .btn,
+    [data-theme="blue"] .btn{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+    .btn:hover{ background: rgba(21,72,255,.12); }
+
+    .panel{
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      border-radius: var(--radius);
+      padding: 12px;
+      background: rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .panel,
+    [data-theme="blue"] .panel{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+    .panel h3{
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--muted);
+      font-family: var(--fontHead);
+    }
+    .control{
+      display:grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      align-items:center;
+      padding: 7px 0;
+      border-top: var(--ruleW) dashed rgba(0,0,0,var(--ruleOpacity));
+    }
+    .control:first-of-type{ border-top:none; }
+    [data-theme="dark"] .control,
+    [data-theme="blue"] .control{
+      border-top-color: rgba(255,255,255,var(--ruleOpacity));
+    }
+    .control label{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+    input[type="range"], select, input[type="color"]{
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    select{
+      border: var(--ruleW) solid rgba(0,0,0,var(--ruleOpacity));
+      background: rgba(255,255,255,.22);
+      color: var(--fg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-family: var(--fontBody);
+      font-size: 12px;
+    }
+    [data-theme="dark"] select,
+    [data-theme="blue"] select{
+      border-color: rgba(255,255,255,var(--ruleOpacity));
+      background: rgba(255,255,255,.06);
+    }
+
+    .agenda{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .agenda .slot{
+      display:flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0;
+      border-top: var(--ruleW) dashed rgba(0,0,0,var(--ruleOpacity));
+    }
+    [data-theme="dark"] .agenda .slot,
+    [data-theme="blue"] .agenda .slot{
+      border-top-color: rgba(255,255,255,var(--ruleOpacity));
+    }
+    .agenda .slot:first-child{ border-top:none; }
+    .agenda b{ color: var(--fg); font-weight: 600; }
+
+    /* Presenter mode */
+    [data-present="1"] aside{ display:none; }
+    [data-present="1"] .wrap{ grid-template-columns: 1fr; }
+    [data-present="1"] main{ border-right:none; padding: 44px 28px 70px; }
+    [data-present="1"] :root{ --density: 1.08; }
+    [data-present="1"] .toc{ display:none; }
+    [data-present="1"] .mast{ grid-template-columns: 1fr; }
+    [data-present="1"] .chip{ font-size: 13px; padding: 9px 12px; }
+    [data-present="1"] .lead{ font-size: 18px; }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .wrap{ grid-template-columns: 1fr; }
+      aside{ position: relative; height: auto; }
+      main{ border-right:none; }
+      .mast{ grid-template-columns: 1fr; }
+      .toc{ transform: none; }
+    }
+    @media (max-width: 760px){
+      .grid .card{ grid-column: span 12; }
+      .split{ grid-template-columns: 1fr; }
+      h1{ font-size: 34px; }
+    }
+  </style>
+</head>
+<body data-theme="paper" data-present="0">
+  <div class="wrap">
+    <main>
+      <div class="container">
+        <header class="mast">
+          <div>
+            <div class="stamp"><span class="dot"></span><span>IFA MBA · E‑commerce · Session 01</span></div>
+            <h1>E‑commerce Foundations for Fashion Brands</h1>
+            <p class="lead">
+              Today we build a shared vocabulary and a clean mental model of how an online store works — business, product, tech, and experience.
+              You don’t need a design background. You do need clarity.
+            </p>
+            <div class="meta">
+              <span class="chip">2h lecture + discussion</span>
+              <span class="chip">Case-based</span>
+              <span class="chip">Homework → Session 2</span>
+            </div>
+          </div>
+          <nav class="toc" aria-label="Table of contents">
+            <h2>Index</h2>
+            <a href="#s1"><span class="num">01</span>Big picture</a>
+            <a href="#s2"><span class="num">02</span>Core terms (with examples)</a>
+            <a href="#s3"><span class="num">03</span>Roles & responsibilities</a>
+            <a href="#s4"><span class="num">04</span>Store anatomy</a>
+            <a href="#s5"><span class="num">05</span>Front‑end vs Back‑end</a>
+            <a href="#s6"><span class="num">06</span>Metrics & levers</a>
+            <a href="#s7"><span class="num">07</span>Case studies (fashion)</a>
+            <a href="#s8"><span class="num">08</span>Homework</a>
+          </nav>
+        </header>
+
+        <!-- 01 -->
+        <section id="s1">
+          <div class="kicker">
+            <div class="n">01</div>
+            <h2>Big picture: what “e‑commerce” really is</h2>
+          </div>
+          <p class="sub">
+            E‑commerce is not “a website”. It’s a system that turns <span class="mono">attention → trust → transaction → retention</span>.
+            In fashion, it also has to translate <span class="mono">material + fit + desire</span> into pixels without losing credibility.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <div class="label"><b>System view</b><span>—</span><span>what must work together</span></div>
+              <ul>
+                <li><b>Brand layer</b> (positioning, story, visuals, tone)</li>
+                <li><b>Product layer</b> (assortment, pricing, inventory reality)</li>
+                <li><b>Experience layer</b> (site/app usability, speed, trust signals)</li>
+                <li><b>Operations layer</b> (payments, shipping, returns, support)</li>
+                <li><b>Data layer</b> (analytics → decisions, iteration)</li>
+              </ul>
+              <p class="hint">If one layer breaks, revenue drops. If two layers break, the brand loses trust.</p>
+            </div>
+
+            <div class="card">
+              <div class="label"><b>Fashion constraints</b><span>—</span><span>why fashion is harder</span></div>
+              <ul>
+                <li>High returns risk: sizing + expectations gap</li>
+                <li>Many variants: size / color / fit → inventory complexity</li>
+                <li>Content burden: imagery, video, styling, copy</li>
+                <li>Seasonality + drops: spikes in demand, limited runs</li>
+                <li>Emotion-driven: you sell a feeling, not a spec sheet</li>
+              </ul>
+              <p class="hint">Your store is your most consistent salesperson.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>Mini-check:</b> If your Instagram disappears for one week, can your store still sell? If not, you don’t have an e‑commerce system yet — you have a social funnel only.
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section id="s2">
+          <div class="kicker">
+            <div class="n">02</div>
+            <h2>Core terms — explained like you’re building a brand</h2>
+          </div>
+          <p class="sub">Each concept below answers: <span class="mono">What is it?</span> → <span class="mono">Why does it matter?</span> → <span class="mono">How does it show up in real life?</span></p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Omnichannel</h3>
+              <p><b>Definition:</b> One brand experience across channels (store, web, app, social, customer support), where the customer can move smoothly between them.</p>
+              <p><b>Why it matters:</b> Fashion purchases rarely happen in one step. People browse on mobile, compare on desktop, buy later, return in-store, ask questions on WhatsApp.</p>
+              <p><b>In practice:</b> consistent pricing, shared inventory visibility, unified customer profiles, and coherent tone everywhere.</p>
+              <p class="hint">Quick link: search “omnichannel retail examples” + your brand category to see patterns.</p>
+            </div>
+
+            <div class="card">
+              <h3>E‑retail (digital retail)</h3>
+              <p><b>Definition:</b> Retailing products through digital channels — your own store and/or multi-brand platforms.</p>
+              <p><b>Why it matters:</b> You choose distribution strategy: <span class="mono">DTC</span> (own site) for margins + data, or marketplaces for reach, or both.</p>
+              <p><b>In practice:</b> brand decides where it wants to appear, under what storytelling and pricing control.</p>
+              <p class="hint">Fashion note: product photography and fulfillment quality are part of the “retail experience”.</p>
+            </div>
+
+            <div class="card">
+              <h3>DTC (Direct‑to‑Consumer)</h3>
+              <p><b>Definition:</b> Selling directly to customers through your own channels.</p>
+              <p><b>Why it matters:</b> You own the relationship (email list, loyalty, repeat purchases) and learn faster.</p>
+              <p><b>Reality check:</b> You also own the pain: customer support, returns, logistics, site maintenance.</p>
+            </div>
+
+            <div class="card">
+              <h3>Conversion rate</h3>
+              <p><b>Definition:</b> % of visitors who buy.</p>
+              <p><b>Why it matters:</b> Tiny improvements can beat “more ads”. If your conversion doubles, your marketing becomes twice as effective.</p>
+              <p><b>Fashion levers:</b> size guide clarity, fit notes, shipping/returns transparency, product imagery, speed.</p>
+              <p class="hint">Think: friction removal, not persuasion tricks.</p>
+            </div>
+
+            <div class="card">
+              <h3>Customer journey</h3>
+              <p><b>Definition:</b> The sequence of steps from discovery to purchase and beyond (repeat, referrals).</p>
+              <p><b>Why it matters:</b> You can’t “optimize” what you don’t map. Different channels play different roles.</p>
+              <p><b>Tool:</b> map it as <span class="mono">Awareness → Consideration → Purchase → Retention</span> with touchpoints.</p>
+            </div>
+
+            <div class="card">
+              <h3>Touchpoints</h3>
+              <p><b>Definition:</b> Every moment your customer interacts with you: product page, checkout, email, packaging, return label, DMs.</p>
+              <p><b>Why it matters:</b> Trust is built (or destroyed) in touchpoints, not in slogans.</p>
+              <p><b>Fashion example:</b> packaging + return experience can determine whether a customer buys again.</p>
+            </div>
+          </div>
+
+          <div class="row"></div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Platforms & tools (you’ll hear these names a lot)</h3>
+              <ul>
+                <li><b>E‑commerce platform:</b> Shopify, WooCommerce, Magento… (your store engine)</li>
+                <li><b>CMS:</b> content management (pages, blog, editorial content)</li>
+                <li><b>Payments:</b> Stripe / PayPal / local providers</li>
+                <li><b>Analytics:</b> GA4, dashboards, heatmaps</li>
+                <li><b>Email/CRM:</b> Klaviyo, Mailchimp… (retention system)</li>
+              </ul>
+              <p class="hint">You don’t need to memorize brands today. You need to understand roles in the system.</p>
+            </div>
+
+            <div class="card">
+              <h3>KPIs (the language of decision-making)</h3>
+              <ul>
+                <li><b>Traffic</b> (how many visitors)</li>
+                <li><b>Conversion</b> (who buys)</li>
+                <li><b>AOV</b> (average order value)</li>
+                <li><b>Return rate</b> (fashion critical)</li>
+                <li><b>LTV</b> (lifetime value: repeat purchases)</li>
+              </ul>
+              <p class="hint">MBA shortcut: revenue ≈ traffic × conversion × AOV, then protect it with retention.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section id="s3">
+          <div class="kicker">
+            <div class="n">03</div>
+            <h2>Who does what: roles in a real e‑commerce team</h2>
+          </div>
+          <p class="sub">Even if you’re a “team of one”, these roles exist. You are either doing them — or ignoring them.</p>
+
+          <div class="split">
+            <div class="card">
+              <h3>UI designer</h3>
+              <p><b>Focus:</b> the interface “skin” — layout, typography, components, visual hierarchy.</p>
+              <ul>
+                <li>Creates page layouts (home, collection, product, checkout)</li>
+                <li>Builds design systems (buttons, forms, grids)</li>
+                <li>Ensures consistency across screens</li>
+              </ul>
+              <p class="hint">Output: wireframes → high-fidelity UI → handoff specs.</p>
+            </div>
+            <div class="card">
+              <h3>UX designer</h3>
+              <p><b>Focus:</b> the experience logic — flows, friction points, clarity, usability.</p>
+              <ul>
+                <li>Maps journeys and critical user tasks</li>
+                <li>Tests assumptions (user testing, analytics)</li>
+                <li>Optimizes conversion & trust through better flow</li>
+              </ul>
+              <p class="hint">Output: flows, wireframes, test insights, iteration plans.</p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="card">
+              <h3>Front‑end developer</h3>
+              <p><b>Focus:</b> what the user sees and interacts with (browser / app UI).</p>
+              <ul>
+                <li>Builds interface with <span class="mono">HTML / CSS / JavaScript</span></li>
+                <li>Implements responsive layouts and components</li>
+                <li>Optimizes performance (speed) and accessibility</li>
+              </ul>
+              <p class="hint">If UI is the “blueprint”, front‑end is the “construction”.</p>
+            </div>
+            <div class="card">
+              <h3>Back‑end developer</h3>
+              <p><b>Focus:</b> business logic + data — what makes the store function.</p>
+              <ul>
+                <li>Manages product data, inventory, pricing rules</li>
+                <li>Connects payments, shipping, order management</li>
+                <li>Builds APIs and integrations (ERP, CRM, etc.)</li>
+              </ul>
+              <p class="hint">Back-end is the system behind the checkout button.</p>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>E‑commerce manager (business owner brain)</h3>
+              <ul>
+                <li>Sets goals, calendar, merchandising strategy</li>
+                <li>Owns KPIs + growth experiments</li>
+                <li>Coordinates content, dev, operations</li>
+              </ul>
+              <p class="hint">In small brands, this is often the founder (you).</p>
+            </div>
+            <div class="card">
+              <h3>Merchandising + content</h3>
+              <ul>
+                <li>Assortment planning, product naming, categories</li>
+                <li>Photography + copywriting + styling</li>
+                <li>Ensures the product pages “sell” without lying</li>
+              </ul>
+              <p class="hint">Fashion commerce is content-heavy. That’s not optional.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section id="s4">
+          <div class="kicker">
+            <div class="n">04</div>
+            <h2>Store anatomy: pages, content, and trust signals</h2>
+          </div>
+          <p class="sub">If you can’t point to each piece below on a website, you can’t diagnose what’s wrong when sales drop.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Homepage (not “a poster”)</h3>
+              <ul>
+                <li>What’s the offer? (new drop, best-sellers, story)</li>
+                <li>Navigation clarity (where do I go next?)</li>
+                <li>Social proof (press, reviews, community)</li>
+              </ul>
+              <p class="hint">Home = orientation. The selling happens later.</p>
+            </div>
+
+            <div class="card">
+              <h3>Collection / Category (PLP)</h3>
+              <p><b>PLP:</b> Product Listing Page.</p>
+              <ul>
+                <li>Filters: size, color, price, availability</li>
+                <li>Sorting: newest, best-selling, price</li>
+                <li>Fast scanning: price + key info visible</li>
+              </ul>
+              <p class="hint">PLP is where intent becomes “shortlist”.</p>
+            </div>
+
+            <div class="card">
+              <h3>Product page (PDP)</h3>
+              <p><b>PDP:</b> Product Detail Page — the most important page in a fashion store.</p>
+              <ul>
+                <li>Images/video: close-ups, on-body, movement</li>
+                <li>Fit + size guidance (and return clarity)</li>
+                <li>Material and care info (reduce surprises)</li>
+                <li>Trust signals: shipping, returns, reviews</li>
+              </ul>
+              <p class="hint">Most conversion problems are PDP problems.</p>
+            </div>
+
+            <div class="card">
+              <h3>Checkout</h3>
+              <ul>
+                <li>Frictionless forms (auto-fill, fewer fields)</li>
+                <li>Transparent fees (shipping, taxes)</li>
+                <li>Payment options relevant to your market</li>
+                <li>Security cues (but no fear marketing)</li>
+              </ul>
+              <p class="hint">Checkout is not where you “explain”. It’s where you remove obstacles.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>Brand trust shortcut for fashion:</b> Show what the garment does in real life — fit, drape, movement, finishing. If you hide this, customers will return it.
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section id="s5">
+          <div class="kicker">
+            <div class="n">05</div>
+            <h2>Front‑end vs Back‑end (and what HTML/CSS/JS mean)</h2>
+          </div>
+          <p class="sub">No coding required today — but you should understand the vocabulary so you can manage people, timelines, and budgets.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>HTML / CSS / JavaScript — the “front-end trio”</h3>
+              <ul>
+                <li><b>HTML</b> = structure (headings, sections, forms)</li>
+                <li><b>CSS</b> = visual rules (layout, typography, spacing)</li>
+                <li><b>JS</b> = interactions (filters, carts, dynamic UI)</li>
+              </ul>
+              <p class="hint">Think of it as: skeleton / skin / nervous system.</p>
+            </div>
+
+            <div class="card">
+              <h3>Back-end — the store engine</h3>
+              <ul>
+                <li>Stores product data + customer data</li>
+                <li>Handles orders, inventory, pricing rules</li>
+                <li>Integrates payments, shipping, emails, analytics</li>
+              </ul>
+              <p class="hint">If the back-end is wrong, the front-end can’t “fix it”.</p>
+            </div>
+
+            <div class="card">
+              <h3>APIs (you will hear this weekly)</h3>
+              <p><b>Definition:</b> a way for systems to talk to each other.</p>
+              <p><b>Fashion example:</b> your store connects to a shipping provider; once an order is created, a label is generated automatically.</p>
+              <p class="hint">APIs are how “tools become one system”.</p>
+            </div>
+
+            <div class="card">
+              <h3>Security & trust basics</h3>
+              <ul>
+                <li>HTTPS, payment provider compliance</li>
+                <li>Transparent policies: returns, privacy</li>
+                <li>Fraud and chargebacks (especially with ads)</li>
+              </ul>
+              <p class="hint">Trust is design + operations + communication.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section id="s6">
+          <div class="kicker">
+            <div class="n">06</div>
+            <h2>Metrics & levers: how you improve an online store</h2>
+          </div>
+          <p class="sub">E‑commerce is iteration. You don’t “finish” a store — you refine it.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>The simple revenue model</h3>
+              <p class="mono"><b>Revenue</b> = Traffic × Conversion × AOV</p>
+              <ul>
+                <li><b>Traffic</b>: SEO, ads, social, partnerships</li>
+                <li><b>Conversion</b>: clarity, trust, speed, UX</li>
+                <li><b>AOV</b>: bundling, cross-sell, pricing architecture</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Fashion-specific lever: returns</h3>
+              <ul>
+                <li>Improve size guidance + fit notes</li>
+                <li>Show real wear / movement</li>
+                <li>Set expectations honestly (fabric thickness, stretch)</li>
+              </ul>
+              <p class="hint">Lower returns often increases profit more than higher sales.</p>
+            </div>
+
+            <div class="card">
+              <h3>CRO (conversion rate optimization)</h3>
+              <p><b>Definition:</b> a structured approach to improving conversion by testing changes.</p>
+              <ul>
+                <li>Identify friction (analytics + user feedback)</li>
+                <li>Form a hypothesis (what will improve?)</li>
+                <li>Test and measure (A/B or before/after)</li>
+              </ul>
+              <p class="hint">No “random changes”. Hypotheses only.</p>
+            </div>
+
+            <div class="card">
+              <h3>Retention (your profit engine)</h3>
+              <ul>
+                <li>Email flows (welcome, abandoned cart, post-purchase)</li>
+                <li>Loyalty / early access / drops strategy</li>
+                <li>Customer support quality</li>
+              </ul>
+              <p class="hint">In many brands, retention beats acquisition.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section id="s7">
+          <div class="kicker">
+            <div class="n">07</div>
+            <h2>Case studies: what “good” looks like in fashion</h2>
+          </div>
+          <p class="sub">We’re not worshipping famous brands — we’re learning patterns you can adapt as a small founder team.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Pattern A: Editorial commerce (story sells the product)</h3>
+              <ul>
+                <li>Strong imagery + consistent styling</li>
+                <li>Clear categories + filters</li>
+                <li>Product pages feel “confident” not desperate</li>
+              </ul>
+              <p class="hint">Look for brands that use lookbooks, not just catalog grids.</p>
+            </div>
+
+            <div class="card">
+              <h3>Pattern B: Speed + clarity (frictionless shopping)</h3>
+              <ul>
+                <li>Fast site, obvious navigation, minimal steps</li>
+                <li>Trust cues placed where decisions happen</li>
+                <li>Checkout feels “inevitable”</li>
+              </ul>
+              <p class="hint">This pattern is often strongest in mid-market brands.</p>
+            </div>
+
+            <div class="card">
+              <h3>Pattern C: Community → retention</h3>
+              <ul>
+                <li>Drop culture, early access, membership</li>
+                <li>Strong post-purchase flows and customer care</li>
+                <li>Brand voice consistent across channels</li>
+              </ul>
+              <p class="hint">This is where small brands can win.</p>
+            </div>
+
+            <div class="card">
+              <h3>In-class exercise (10 minutes)</h3>
+              <p>Pick one fashion brand website you admire (luxury or mid-high). Answer:</p>
+              <ul>
+                <li>What’s the first thing they want you to do?</li>
+                <li>Where do they build trust?</li>
+                <li>What do they reveal about product quality?</li>
+              </ul>
+              <p class="hint">We’ll discuss 2–3 examples together.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>Founder rule:</b> copy patterns, not aesthetics. Your brand must remain your brand.
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section id="s8">
+          <div class="kicker">
+            <div class="n">08</div>
+            <h2>Homework (self‑study, due next session)</h2>
+          </div>
+          <p class="sub">Goal: arrive next week with a real brand idea + a starting vocabulary you can use confidently.</p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Part 1 — Your brand snapshot (1 page)</h3>
+              <ul>
+                <li>Brand name (working name is fine)</li>
+                <li>Customer: who exactly are you for?</li>
+                <li>Product focus: what category and why?</li>
+                <li>Price positioning: budget / mid / premium / luxury</li>
+                <li>Distribution: DTC, marketplace, hybrid</li>
+              </ul>
+              <p class="hint">Be specific. “Everyone” is not a customer.</p>
+            </div>
+
+            <div class="card">
+              <h3>Part 2 — Term mastery (10 terms)</h3>
+              <p>Write your own definitions (1–2 lines each):</p>
+              <p class="mono">e-commerce, e-retail, DTC, omnichannel, PLP, PDP, checkout, conversion rate, AOV, retention</p>
+              <p class="hint">No copy-paste. If you can explain it, you own it.</p>
+            </div>
+
+            <div class="card">
+              <h3>Part 3 — Competitor scan (3 sites)</h3>
+              <ul>
+                <li>Choose 3 fashion brands in your intended price range.</li>
+                <li>Screenshot: homepage, one PLP, one PDP, checkout step.</li>
+                <li>Write: 3 things they do well + 3 things you’d improve.</li>
+              </ul>
+              <p class="hint">We’ll use these examples when we move to structure and UI next.</p>
+            </div>
+
+            <div class="card">
+              <h3>Part 4 — Your first decision</h3>
+              <p>Answer honestly:</p>
+              <ul>
+                <li>What will you prioritize first: brand story, product depth, or operations?</li>
+                <li>What is your biggest risk: trust, logistics, or differentiation?</li>
+              </ul>
+              <p class="hint">MBA mindset: decisions create strategy.</p>
+            </div>
+          </div>
+
+          <div class="row"></div>
+          <p class="sub"><b>Next session teaser:</b> we move from vocabulary to structure: information architecture, navigation patterns, and what makes a fashion e‑commerce UI “work”.</p>
+        </section>
+
+        <footer style="padding: 30px 0 0; color: var(--muted); font-size: 12px;">
+          <span class="mono">© IFA MBA — E‑commerce · Session 01 · Instructor deck (HTML)</span>
+        </footer>
+      </div>
+    </main>
+
+    <aside>
+      <div class="panelTop">
+        <div class="panelTitle">Controls</div>
+        <button class="btn" id="togglePresent">Presenter</button>
+      </div>
+
+      <div class="panel">
+        <h3>Theme & type</h3>
+
+        <div class="control">
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="paper">Paper</option>
+            <option value="dark">Dark</option>
+            <option value="blue">Blue</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="accent">Accent</label>
+          <input id="accent" type="color" value="#1548ff"/>
+        </div>
+
+        <div class="control">
+          <label for="fontHead">Heading font</label>
+          <select id="fontHead">
+            <option value="mono">Mono</option>
+            <option value="serif">Serif</option>
+            <option value="grotesk">Grotesk</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="fontBody">Body font</label>
+          <select id="fontBody">
+            <option value="mono">Mono</option>
+            <option value="serif">Serif</option>
+            <option value="grotesk">Grotesk</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="base">Font size</label>
+          <input id="base" type="range" min="14" max="20" step="1" value="16"/>
+        </div>
+
+        <div class="control">
+          <label for="lh">Line height</label>
+          <input id="lh" type="range" min="1.35" max="1.9" step="0.05" value="1.55"/>
+        </div>
+
+        <div class="control">
+          <label for="sectionPad">Section padding</label>
+          <input id="sectionPad" type="range" min="18" max="46" step="2" value="28"/>
+        </div>
+
+        <div class="control">
+          <label for="gridGap">Grid gap</label>
+          <input id="gridGap" type="range" min="10" max="28" step="2" value="18"/>
+        </div>
+
+        <div class="control">
+          <label for="maxw">Content width</label>
+          <input id="maxw" type="range" min="900" max="1320" step="20" value="1080"/>
+        </div>
+
+        <div class="control">
+          <label for="px">Pixel offset</label>
+          <input id="px" type="range" min="0" max="2" step="1" value="0"/>
+        </div>
+
+        <div class="control">
+          <label for="pxGlow">Glow</label>
+          <input id="pxGlow" type="range" min="0" max="2" step="1" value="0"/>
+        </div>
+
+        <button class="btn" id="reset" style="width:100%; margin-top:10px;">Reset</button>
+      </div>
+
+      <div class="panel">
+        <h3>2-hour flow (suggested)</h3>
+        <div class="agenda">
+          <div class="slot"><span><b>00:00–00:10</b></span><span>Big picture + why fashion is harder</span></div>
+          <div class="slot"><span><b>00:10–00:45</b></span><span>Core terms (deep, with examples)</span></div>
+          <div class="slot"><span><b>00:45–01:10</b></span><span>Roles + responsibilities</span></div>
+          <div class="slot"><span><b>01:10–01:30</b></span><span>Store anatomy (PLP/PDP/checkout)</span></div>
+          <div class="slot"><span><b>01:30–01:45</b></span><span>Front-end vs back-end (vocab)</span></div>
+          <div class="slot"><span><b>01:45–01:55</b></span><span>Mini in-class exercise</span></div>
+          <div class="slot"><span><b>01:55–02:00</b></span><span>Homework + next session teaser</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Teaching notes</h3>
+        <p style="margin:0; color:var(--muted); font-size:12px;">
+          Use this deck as a speaking script. Keep the right panel closed during delivery; open it only for timing and quick navigation.
+          Pause after each section for 2–3 questions, and end with a recap + homework briefing.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+<script>
+  // --------------------------
+  // Controls + persistence
+  // --------------------------
+  const root = document.documentElement;
+  const body = document.body;
+
+  const presets = {
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    serif: 'ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif',
+    grotesk: 'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", sans-serif'
+  };
+
+  const controls = {
+    theme: document.getElementById('theme'),
+    accent: document.getElementById('accent'),
+    fontHead: document.getElementById('fontHead'),
+    fontBody: document.getElementById('fontBody'),
+    base: document.getElementById('base'),
+    lh: document.getElementById('lh'),
+    sectionPad: document.getElementById('sectionPad'),
+    gridGap: document.getElementById('gridGap'),
+    maxw: document.getElementById('maxw'),
+    px: document.getElementById('px'),
+    pxGlow: document.getElementById('pxGlow')
+  };
+
+  const setVar = (k,v)=> root.style.setProperty(k, v);
+
+  function apply(){
+    body.setAttribute('data-theme', controls.theme.value);
+
+    setVar('--accent', controls.accent.value);
+
+    setVar('--fontHead', presets[controls.fontHead.value]);
+    setVar('--fontBody', presets[controls.fontBody.value]);
+
+    setVar('--base', controls.base.value + 'px');
+    setVar('--lh', controls.lh.value);
+    setVar('--sectionPad', controls.sectionPad.value + 'px');
+    setVar('--gridGap', controls.gridGap.value + 'px');
+    setVar('--maxw', controls.maxw.value + 'px');
+    setVar('--px', controls.px.value + 'px');
+    setVar('--pxGlow', controls.pxGlow.value + 'px');
+
+    save();
+  }
+
+  function save(){
+    const state = {};
+    Object.keys(controls).forEach(k => state[k] = controls[k].value);
+    state.present = body.getAttribute('data-present') || '0';
+    localStorage.setItem('ifa_mba_ecom_s1_v3', JSON.stringify(state));
+  }
+
+  function load(){
+    const raw = localStorage.getItem('ifa_mba_ecom_s1_v3');
+    if(!raw) return;
+    try{
+      const state = JSON.parse(raw);
+      Object.keys(controls).forEach(k => {
+        if(state[k] !== undefined) controls[k].value = state[k];
+      });
+      if(state.present !== undefined) body.setAttribute('data-present', state.present);
+    }catch(e){}
+  }
+
+  // presenter
+  const togglePresent = document.getElementById('togglePresent');
+  togglePresent.addEventListener('click', ()=>{
+    const cur = body.getAttribute('data-present') === '1' ? '0' : '1';
+    body.setAttribute('data-present', cur);
+    root.style.setProperty('--present', cur === '1' ? 1 : 0);
+    save();
+  });
+
+  // reset
+  document.getElementById('reset').addEventListener('click', ()=>{
+    localStorage.removeItem('ifa_mba_ecom_s1_v3');
+    location.reload();
+  });
+
+  Object.values(controls).forEach(el => el.addEventListener('input', apply));
+
+  // init
+  load();
+  root.style.setProperty('--present', body.getAttribute('data-present') === '1' ? 1 : 0);
+  apply();
+</script>
+</body>
+</html>
